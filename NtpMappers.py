@@ -114,6 +114,11 @@ def ntp_to_unix_time(ntp_time:NtpTimestamp, era:int = 0) -> float:
     This function takes into account the era of the NTP time to handle wrap-around
     but requires the era to be provided as an argument.
 
+    NOTE: The era is found by calculating the era of the unix time,
+    which is the number of times the NTP time has wrapped around since 1900-01-01 00:00:00.0000.
+    However since you get the NTP era from the UNIX time, it is not clear that this conversion is useful,
+    since the era is not known when you only have the NTP time.
+
     Args:
         ntp_time (NtpTimestamp): NTP time in seconds since 1900-01-01 00:00:00.0000
         era (int): The era number to use for the conversion.
