@@ -12,6 +12,8 @@ These utilities help developers test and understand timestamp rollover behavior
 by converting timestamps, calculating eras, handling wrap-around differences,
 and calculating NTP clock offset and round-trip delay.
 
+The offset should be applied to the local clocks to synchronize them with the NTP server. The round-trip delay is used to estimate the network latency between the client and server. While the delay in these calculations are assumed to be symmetric, in practice, the delay may vary due to network conditions. These utilities provide a way to calculate and analyze these values for better time synchronization but to not change the calculated offset to be applied.
+
 These utilities are intended for handling the NTP timestamps as documented in [RFC 5905#section-6](https://datatracker.ietf.org/doc/html/rfc5905#section-6) and correctly handling the offset and delay calculations as described in [RFC 5905 Section 4](https://datatracker.ietf.org/doc/html/rfc5905#section-4).
 
 These utilities are useful for developers working with NTP servers, clients, or any system that relies on accurate time synchronization. They do not implement the full NTP protocol but provide essential tools for timestamp manipulation and analysis. Nor can they be used to perform general calculations between two timestamps, as the era must be known for each timestamp to perform the calculations correctly.
