@@ -108,17 +108,19 @@ def unix_to_ntp_time(unix_time:float) -> NtpTimestamp:
     fraction = np.uint32(frac * UINT32_MAX)
     return NtpTimestamp(ntp_time, fraction)
 
-def ntp_to_unix_time(ntp_time:NtpTimestamp) -> float:
+def ntp_to_unix_time(ntp_time:NtpTimestamp, era:int = 0) -> float:
     """
     Converts NTP time to system time (seconds since Unix epoch).
 
     Args:
         ntp_time (NtpTimestamp): NTP time in seconds since 1900-01-01 00:00:00.0000
+        era (int): The era number to use for the conversion.
 
     Returns:
         float: System time in seconds since 1970-01-01 00:00:00.0000
     """
     unix_seconds = np.int64(np.int64(ntp_time.seconds) - NTP_DELTA)
+    unix_seconds += era * UINT32_MAX
     unix_fraction = ntp_time.fraction / UINT32_MAX
     return float(unix_seconds + unix_fraction)
 

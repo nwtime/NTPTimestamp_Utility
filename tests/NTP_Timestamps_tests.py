@@ -16,16 +16,15 @@ def display_time_info(iso_str: str, str_era = ""):
     Args:
         iso_str (str): ISO format timestamp
     """
-    unix_timestamp = int(datetime.fromisoformat(iso_str).timestamp())
+    unix_timestamp = datetime.fromisoformat(iso_str).timestamp()
 
     ntp_time = NtpMappers.unix_to_ntp_time(unix_timestamp)
     era = NtpMappers.get_NTP_era(unix_timestamp)
-    print(f"Input ISO Time: {iso_str}")
-    print(f"Time {iso_str} Unix Time: {unix_timestamp}, NTP: {ntp_time}, Era: {era}, {str_era}")
-    secs = NtpMappers.ntp_to_unix_time(ntp_time)
+    print(f"ISO Time {iso_str} Unix Time: {unix_timestamp}, NTP: {ntp_time}, Era: {era}, should be {str_era}")
+    secs = NtpMappers.ntp_to_unix_time(ntp_time, era)
     print(f"Converted back to Unix Time: {secs}")
 
-display_time_info("2026-12-06T14:08:00Z", "era 0")
+display_time_info("2026-12-06T14:08:00.12Z", "era 0")
 display_time_info("2036-01-06T14:08:00Z", "era 0")
 display_time_info("2036-12-06T14:08:00Z", "era 1")
 display_time_info("2037-12-06T14:08:00Z", "era 1")
