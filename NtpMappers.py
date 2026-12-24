@@ -111,6 +111,8 @@ def unix_to_ntp_time(unix_time:float) -> NtpTimestamp:
 def ntp_to_unix_time(ntp_time:NtpTimestamp, era:int = 0) -> float:
     """
     Converts NTP time to system time (seconds since Unix epoch).
+    This function takes into account the era of the NTP time to handle wrap-around
+    but requires the era to be provided as an argument.
 
     Args:
         ntp_time (NtpTimestamp): NTP time in seconds since 1900-01-01 00:00:00.0000
