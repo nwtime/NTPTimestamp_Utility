@@ -74,3 +74,8 @@ nt = NtpMappers.unix_to_ntp_time(ux)
 print(f"{ux = } {nt.seconds = } {nt.fraction = }")
 ux2 = NtpMappers.ntp_to_unix_time(nt)
 print(f"{ux2 = }")
+
+ntptime = 2**31
+print(f"ntptime = {ntptime:X} {ntptime:b}")
+uxtime = NtpMappers.ntp_to_unix_time(NtpTimestamp(ntptime, 0))
+print(f"uxtime = {uxtime} {datetime.fromtimestamp(uxtime, tz=timezone.utc)}")

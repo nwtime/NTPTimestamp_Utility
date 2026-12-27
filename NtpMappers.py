@@ -86,11 +86,6 @@ def subtract_ntp_times(TB:NtpTimestamp, TA:NtpTimestamp) -> float:
     seconds_diff = subtract_ntp_seconds(TB.seconds, TA.seconds)
     fraction_diff = np.int64(TB.fraction) - np.int64(TA.fraction)
 
-    # Handle wrap-around for the fractional part
-    # if fraction_diff < 0:
-    #     seconds_diff -= 1
-    #     fraction_diff += UINT32_MAX
-
     return float(seconds_diff) + float(fraction_diff) / float(UINT32_MAX)
 
 def unix_to_ntp_time(unix_time:float) -> NtpTimestamp:
