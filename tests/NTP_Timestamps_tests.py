@@ -69,6 +69,21 @@ print(f"offset = {offset} delay = {delay}")
 offset, delay = NtpMappers.calculate_NTP_offset_and_delay("2036-02-07T06:28:11Z", "2036-02-07T06:28:15Z", "2036-02-07T06:28:18Z", "2036-02-07T06:28:15Z")
 print(f"offset = {offset} delay = {delay}")
 
+offset, delay = NtpMappers.calculate_NTP_offset_and_delay("2104-02-26T09:42:21Z", "2104-02-26T09:42:26Z", "2104-02-26T09:42:27Z", "2104-02-26T09:42:23Z")
+print(f"offset = {offset} delay = {delay}")
+
+offset, delay = NtpMappers.calculate_NTP_offset_and_delay("2104-02-26T09:42:26Z", "2104-02-26T09:42:22Z", "2104-02-26T09:42:23Z", "2104-02-26T09:42:29Z")
+print(f"offset = {offset} delay = {delay}")
+
+
+offset, delay = NtpMappers.calculate_NTP_offset_and_delay("2104-02-26T09:42:21Z", "2104-02-26T09:42:26Z", "2104-02-26T09:42:27Z", "2104-02-26T09:42:29Z")
+print(f"offset = {offset} delay = {delay}")
+
+offset, delay = NtpMappers.calculate_NTP_offset_and_delay("2104-02-26T09:42:20Z", "2104-02-26T09:42:22Z", "2104-02-26T09:42:26Z", "2104-02-26T09:42:29Z")
+print(f"offset = {offset} delay = {delay}")
+
+offset, delay = NtpMappers.calculate_NTP_offset_and_delay("2104-02-26T09:42:26Z", "2104-02-26T09:42:22Z", "2104-02-26T09:42:23Z", "2104-02-26T09:42:29Z")
+print(f"offset = {offset} delay = {delay}")
 ux = 3.14
 nt = NtpMappers.unix_to_ntp_time(ux)
 print(f"{ux = } {nt.seconds = } {nt.fraction = }")
@@ -79,3 +94,8 @@ ntptime = 2**31
 print(f"ntptime = {ntptime:X} {ntptime:b}")
 uxtime = NtpMappers.ntp_to_unix_time(NtpTimestamp(ntptime, 0))
 print(f"uxtime = {uxtime} {datetime.fromtimestamp(uxtime, tz=timezone.utc)}")
+
+ntptime2 = 2**31 + 2**32
+print(f"ntptime2 = {ntptime2:X} {ntptime2:b}")
+uxtime2 = NtpMappers.ntp_to_unix_time(NtpTimestamp(ntptime2, 0))
+print(f"uxtime2 = {uxtime2} {datetime.fromtimestamp(uxtime2, tz=timezone.utc)}")

@@ -66,6 +66,11 @@ def subtract_ntp_seconds(TB:np.uint32, TA:np.uint32) -> np.int64:
     TA_bit = check_high_bit_set(TA)
     diff = np.int64(TB) - np.int64(TA)
 
+    # If the difference is less than 2**31, return it directly
+    # This is the mid-era case where the difference is small enough that there is no ambiguity about the era.
+    if abs(diff) < 2**31:
+        return diff
+
     if TB_bit and not TA_bit:
         diff -= UINT32_MAX
     elif not TB_bit and TA_bit:
